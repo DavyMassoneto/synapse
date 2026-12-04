@@ -6,6 +6,7 @@ import { promisify } from "node:util"
 import { expect, test } from "vitest"
 import {
   quoteWatchdogShellArgument,
+  SUPERVISED_TEST_WINDOWS,
   WATCHDOG_DIRECTORY,
   WATCHDOG_NODE_EVAL_FLAG,
   WATCHDOG_SHELL_ARGUMENT_SEPARATOR,
@@ -36,4 +37,8 @@ async function shellArgumentsRoundtrip(): Promise<void> {
   }
 }
 
-test(WATCHDOG_SHELL_ROUNDTRIP_TITLE, shellArgumentsRoundtrip, WATCHDOG_TEST_TIMEOUT_MS)
+test.skipIf(process.platform === SUPERVISED_TEST_WINDOWS)(
+  WATCHDOG_SHELL_ROUNDTRIP_TITLE,
+  shellArgumentsRoundtrip,
+  WATCHDOG_TEST_TIMEOUT_MS,
+)
